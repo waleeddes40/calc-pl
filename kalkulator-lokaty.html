@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Kalkulator lokat – zysk z lokaty po podatku Belki</title>
+<meta name="description" content="Oblicz zysk z lokaty bankowej po podatku Belki. Wpisz kwotę, oprocentowanie i okres, a zobaczysz odsetki brutto i netto.">
+<meta property="og:title" content="Kalkulator lokat – zysk z lokaty po podatku Belki">
+<meta property="og:description" content="Oblicz zysk z lokaty bankowej po podatku Belki. Wpisz kwotę, oprocentowanie i okres, a zobaczysz odsetki brutto i netto.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy podatek Belki można uniknąć?","acceptedAnswer":{"@type":"Answer","text":"Tak, na przykład oszczędzając na IKE lub IKZE albo w obligacjach skarbowych w ramach tych kont. Zasady sprawdź w aktualnych przepisach."}},{"@type":"Question","name":"Dlaczego wynik różni się od oferty banku?","acceptedAnswer":{"@type":"Answer","text":"Bank może liczyć odsetki w innym trybie, np. według faktycznej liczby dni, i inaczej zaokrąglać."}},{"@type":"Question","name":"Czy lokata jest bezpieczna?","acceptedAnswer":{"@type":"Answer","text":"Depozyty są objęte gwarancjami Bankowego Funduszu Gwarancyjnego do ustawowego limitu. Szczegóły sprawdź na stronie BFG."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Finanse","item":"/finanse"},{"@type":"ListItem","position":3,"name":"Kalkulator lokaty bankowej"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/finanse">Finanse</a><span>›</span><span class="cur">Kalkulator lokaty bankowej</span></nav>
+  <h1 class="ph">Kalkulator lokaty bankowej</h1>
+  <p class="lead pl">Zysk z lokaty po odjęciu podatku Belki (19%).</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik ma charakter orientacyjny i nie stanowi porady finansowej, podatkowej ani oferty. Przy ważnych decyzjach skonsultuj się z doradcą.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Kalkulator lokat pokazuje, ile realnie zarobisz na lokacie, bo od odsetek odejmuje 19% podatku od zysków kapitałowych (tzw. podatek Belki). Dzięki temu łatwiej porównasz oferty różnych banków.</p>
+    <h2>Jak liczymy</h2>
+    <p>Odsetki liczymy od kwoty lokaty, oprocentowania i liczby miesięcy. Jeśli odsetki są kapitalizowane co miesiąc lub co kwartał, każda kolejna kapitalizacja powiększa kwotę, od której naliczane są następne odsetki.</p>
+    <p>Podatek wynosi 19% od odsetek. Przy kapitalizacji bank odprowadza go od każdej kapitalizacji, dlatego w kalkulatorze pokazujemy sumę podatku.</p>
+    <h2>Przykład</h2>
+    <p>Lokata 20 000 zł na 12 miesięcy przy 5% daje 1 000 zł odsetek brutto. Po podatku 19% (190 zł) zostaje 810 zł.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Czy podatek Belki można uniknąć?</summary><p>Tak, na przykład oszczędzając na IKE lub IKZE albo w obligacjach skarbowych w ramach tych kont. Zasady sprawdź w aktualnych przepisach.</p></details>
+      <details><summary>Dlaczego wynik różni się od oferty banku?</summary><p>Bank może liczyć odsetki w innym trybie, np. według faktycznej liczby dni, i inaczej zaokrąglać.</p></details>
+      <details><summary>Czy lokata jest bezpieczna?</summary><p>Depozyty są objęte gwarancjami Bankowego Funduszu Gwarancyjnego do ustawowego limitu. Szczegóły sprawdź na stronie BFG.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/pensja-brutto-netto"><b>Kalkulator pensji brutto na netto</b><small>Ile zostaje „na rękę” z pensji brutto (umowa o pracę, 2026)</small></a>
+      <a href="/pensja-netto-brutto"><b>Kalkulator pensji netto na brutto</b><small>Jakie brutto musisz negocjować, by dostać wymagane netto</small></a>
+      <a href="/kalkulator-kredytu-hipotecznego"><b>Kalkulator kredytu hipotecznego</b><small>Rata, całkowity koszt odsetek i harmonogram spłaty</small></a>
+      <a href="/kalkulator-kredytu-gotowkowego"><b>Kalkulator kredytu gotówkowego</b><small>Rata, całkowity koszt i przybliżone RRSO kredytu gotówkowego</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"amount","label":"Kwota lokaty","type":"number","def":20000,"unit":"zł"},{"id":"rate","label":"Oprocentowanie w skali roku","type":"number","def":5,"unit":"%"},{"id":"months","label":"Okres lokaty","type":"number","def":12,"unit":"mies."},{"id":"cap","label":"Kapitalizacja odsetek","type":"select","num":true,"def":0,"options":[[0,"Na koniec lokaty"],[1,"Co miesiąc"],[3,"Co kwartał"]]}],"compute":"(v) => {\n      const n = Math.round(v.months);\n      if (v.amount \u003c= 0 || n \u003c= 0) return { error: 'Wpisz kwotę i okres większe od zera.' };\n      let bal = v.amount, gross = 0, tax = 0;\n      if (v.cap === 0) {\n        gross = v.amount * v.rate / 100 * n / 12; tax = gross * CFG.belka;\n        bal = v.amount + gross - tax;\n      } else {\n        const per = v.cap; let m = 0;\n        while (m \u003c n) {\n          const len = Math.min(per, n - m);\n          const i = bal * v.rate / 100 * len / 12;\n          gross += i; tax += i * CFG.belka; bal += i * (1 - CFG.belka); m += len;\n        }\n      }\n      return {\n        rows: [\n          { l: 'Odsetki netto (po podatku)', v: pln(gross - tax), big: true },\n          { l: 'Odsetki brutto', v: pln(gross) },\n          { l: 'Podatek Belki (19%)', v: pln(tax) },\n          { l: 'Kwota na koniec lokaty', v: pln(bal) },\n          { l: 'Efektywny zysk netto', v: pct((bal / v.amount - 1) * 100) }\n        ],\n        note: 'Banki zaokrąglają i pobierają podatek według własnych reguł, więc kwoty mogą się nieznacznie różnić.'\n      };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

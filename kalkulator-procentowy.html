@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Kalkulator procentowy – jak obliczyć procent z liczby</title>
+<meta name="description" content="Kalkulator procentów online: ile to X% z Y, jakim procentem jednej liczby jest druga, zmiana procentowa i podwyżka lub obniżka o procent.">
+<meta property="og:title" content="Kalkulator procentowy – jak obliczyć procent z liczby">
+<meta property="og:description" content="Kalkulator procentów online: ile to X% z Y, jakim procentem jednej liczby jest druga, zmiana procentowa i podwyżka lub obniżka o procent.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Dlaczego wzrost o 50% i spadek o 50% nie dają tej samej liczby?","acceptedAnswer":{"@type":"Answer","text":"Bo procent liczymy od innej podstawy. Spadek o 50% ze 150 daje 75, a wzrost o 50% ze 100 daje 150."}},{"@type":"Question","name":"Jak obliczyć procent z liczby w głowie?","acceptedAnswer":{"@type":"Answer","text":"Policz 10% (przesuń przecinek), a potem dodaj lub odejmij pochodne, np. 5% to połowa z 10%."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Matematyka","item":"/matematyka"},{"@type":"ListItem","position":3,"name":"Kalkulator procentowy"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/matematyka">Matematyka</a><span>›</span><span class="cur">Kalkulator procentowy</span></nav>
+  <h1 class="ph">Kalkulator procentowy</h1>
+  <p class="lead pl">Procent z liczby, zmiana procentowa, podwyżka i obniżka.</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik jest orientacyjny i służy wyłącznie celom informacyjnym.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Kalkulator procentowy rozwiązuje najczęstsze zadania z procentami: ile wynosi dany procent z liczby, jakim procentem jednej liczby jest druga, o ile procent zmieniła się wartość oraz jak zwiększyć lub zmniejszyć liczbę o procent.</p>
+    <h2>Jak liczymy</h2>
+    <p>Procent z liczby: wynik = liczba × procent ÷ 100. Udział procentowy: procent = część ÷ całość × 100.</p>
+    <p>Zmiana procentowa: (wartość końcowa − początkowa) ÷ początkowa × 100. Podwyżka o X%: liczba × (1 + X/100), obniżka: liczba × (1 − X/100).</p>
+    <h2>Przykład</h2>
+    <p>15% z 200 to 30. Jeśli cena wzrosła z 80 zł do 100 zł, to wzrosła o 25%.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Dlaczego wzrost o 50% i spadek o 50% nie dają tej samej liczby?</summary><p>Bo procent liczymy od innej podstawy. Spadek o 50% ze 150 daje 75, a wzrost o 50% ze 100 daje 150.</p></details>
+      <details><summary>Jak obliczyć procent z liczby w głowie?</summary><p>Policz 10% (przesuń przecinek), a potem dodaj lub odejmij pochodne, np. 5% to połowa z 10%.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/kalkulator-vat"><b>Kalkulator VAT</b><small>Przelicz kwotę netto na brutto i odwrotnie (23%, 8%, 5%, 0%)</small></a>
+      <a href="/kalkulator-rabatu"><b>Kalkulator rabatu</b><small>Cena po rabacie i kwota oszczędności</small></a>
+      <a href="/kalkulator-napiwku"><b>Kalkulator napiwku</b><small>Napiwek i kwota na osobę przy podziale rachunku</small></a>
+      <a href="/przelicznik-jednostek"><b>Przelicznik jednostek</b><small>Przelicz kilometry na mile, kilogramy na funty, stopnie C na F i inne</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"mode","label":"Co chcesz obliczyć?","type":"select","def":"of","options":[["of","Ile to X% z liczby Y"],["is","Jakim procentem liczby Y jest X"],["chg","O ile procent zmieniła się wartość"],["up","Zwiększ liczbę o X%"],["down","Zmniejsz liczbę o X%"]]},{"id":"x","label":"Procent X","type":"number","def":15,"unit":"%","show":{"id":"mode","in":["of","up","down"]}},{"id":"y","label":"Liczba Y","type":"number","def":200,"show":{"id":"mode","in":["of","up","down"]}},{"id":"p","label":"Liczba X","type":"number","def":30,"show":{"id":"mode","in":["is"]}},{"id":"q","label":"Liczba Y","type":"number","def":200,"show":{"id":"mode","in":["is"]}},{"id":"a","label":"Wartość początkowa","type":"number","def":80,"show":{"id":"mode","in":["chg"]}},{"id":"b","label":"Wartość końcowa","type":"number","def":100,"show":{"id":"mode","in":["chg"]}}],"compute":"(v) => {\n      if (v.mode === 'of') return { rows: [{ l: num(v.x) + '% z ' + num(v.y), v: num(v.y * v.x / 100), big: true }] };\n      if (v.mode === 'is') { if (!v.q) return { error: 'Liczba Y nie może być zerem.' }; return { rows: [{ l: num(v.p) + ' to … liczby ' + num(v.q), v: pct(v.p / v.q * 100), big: true }] }; }\n      if (v.mode === 'chg') { if (!v.a) return { error: 'Wartość początkowa nie może być zerem.' }; const c = (v.b - v.a) / v.a * 100; return { rows: [{ l: c >= 0 ? 'Wzrost o' : 'Spadek o', v: pct(Math.abs(c)), big: true }, { l: 'Różnica', v: num(v.b - v.a) }] }; }\n      if (v.mode === 'up') return { rows: [{ l: num(v.y) + ' + ' + num(v.x) + '%', v: num(v.y * (1 + v.x / 100)), big: true }, { l: 'Przyrost', v: num(v.y * v.x / 100) }] };\n      return { rows: [{ l: num(v.y) + ' − ' + num(v.x) + '%', v: num(v.y * (1 - v.x / 100)), big: true }, { l: 'Zmniejszenie', v: num(v.y * v.x / 100) }] };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

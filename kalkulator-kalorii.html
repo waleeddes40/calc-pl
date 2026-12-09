@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Kalkulator kalorii – dzienne zapotrzebowanie (BMR i TDEE)</title>
+<meta name="description" content="Oblicz BMR i całkowite dzienne zapotrzebowanie kaloryczne (TDEE) według wzoru Mifflina-St Jeora.">
+<meta property="og:title" content="Kalkulator kalorii – dzienne zapotrzebowanie (BMR i TDEE)">
+<meta property="og:description" content="Oblicz BMR i całkowite dzienne zapotrzebowanie kaloryczne (TDEE) według wzoru Mifflina-St Jeora.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy ten wynik jest dla każdego?","acceptedAnswer":{"@type":"Answer","text":"To wartość orientacyjna dla zdrowych dorosłych. Choroby, ciąża czy leki zmieniają zapotrzebowanie."}},{"@type":"Question","name":"Ile kalorii zjeść, żeby schudnąć?","acceptedAnswer":{"@type":"Answer","text":"Zwykle stosuje się umiarkowany deficyt, ale plan warto ustalić z dietetykiem, szczególnie jeśli masz choroby przewlekłe."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Zdrowie","item":"/zdrowie"},{"@type":"ListItem","position":3,"name":"Kalkulator zapotrzebowania kalorycznego"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/zdrowie">Zdrowie</a><span>›</span><span class="cur">Kalkulator zapotrzebowania kalorycznego</span></nav>
+  <h1 class="ph">Kalkulator zapotrzebowania kalorycznego</h1>
+  <p class="lead pl">Podstawowa przemiana materii i dzienne zapotrzebowanie energetyczne.</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik ma charakter orientacyjny i nie stanowi diagnozy ani porady medycznej. W razie wątpliwości skonsultuj się z lekarzem lub dietetykiem.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Kalkulator zapotrzebowania kalorycznego pokazuje, ile energii potrzebuje Twój organizm. Wynik składa się z podstawowej przemiany materii (BMR), czyli energii potrzebnej w spoczynku, oraz całkowitego zapotrzebowania (TDEE) z uwzględnieniem aktywności.</p>
+    <h2>Jak liczymy</h2>
+    <p>Używamy wzoru Mifflina-St Jeora: BMR = 10 × waga (kg) + 6,25 × wzrost (cm) − 5 × wiek + 5 dla mężczyzn lub − 161 dla kobiet.</p>
+    <p>TDEE to BMR pomnożone przez współczynnik aktywności od 1,2 (siedzący tryb życia) do 1,9 (bardzo wysoka aktywność).</p>
+    <h2>Przykład</h2>
+    <p>Mężczyzna, 30 lat, 75 kg, 178 cm, lekka aktywność ma BMR około 1 718 kcal i zapotrzebowanie około 2 362 kcal dziennie.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Czy ten wynik jest dla każdego?</summary><p>To wartość orientacyjna dla zdrowych dorosłych. Choroby, ciąża czy leki zmieniają zapotrzebowanie.</p></details>
+      <details><summary>Ile kalorii zjeść, żeby schudnąć?</summary><p>Zwykle stosuje się umiarkowany deficyt, ale plan warto ustalić z dietetykiem, szczególnie jeśli masz choroby przewlekłe.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/kalkulator-bmi"><b>Kalkulator BMI</b><small>Wskaźnik masy ciała i zakres prawidłowej wagi</small></a>
+      <a href="/kalkulator-makroskladnikow"><b>Kalkulator makroskładników</b><small>Podział kalorii na białko, węglowodany i tłuszcze (gramy)</small></a>
+      <a href="/kalkulator-terminu-porodu"><b>Kalkulator terminu porodu</b><small>Przewidywany termin porodu i tydzień ciąży</small></a>
+      <a href="/kalkulator-snu"><b>Kalkulator snu</b><small>Godziny zasypiania dopasowane do cykli snu</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"sex","label":"Płeć","type":"select","def":"m","options":[["m","Mężczyzna"],["k","Kobieta"]]},{"id":"age","label":"Wiek","type":"number","def":30,"unit":"lat"},{"id":"w","label":"Waga","type":"number","def":75,"unit":"kg"},{"id":"h","label":"Wzrost","type":"number","def":178,"unit":"cm"},{"id":"act","label":"Aktywność","type":"select","num":true,"def":1.375,"options":[[1.2,"Siedzący tryb życia"],[1.375,"Lekka aktywność (1–3 treningi w tygodniu)"],[1.55,"Umiarkowana (3–5 treningów)"],[1.725,"Wysoka (6–7 treningów)"],[1.9,"Bardzo wysoka (praca fizyczna + treningi)"]]}],"compute":"(v) => {\n      if (v.age \u003c 15 || v.w \u003c= 0 || v.h \u003c= 0) return { error: 'Kalkulator jest przeznaczony dla osób dorosłych i młodzieży od 15 lat. Wpisz poprawne dane.' };\n      const bmr = 10 * v.w + 6.25 * v.h - 5 * v.age + (v.sex === 'm' ? 5 : -161);\n      const tdee = bmr * v.act;\n      return { rows: [\n        { l: 'Zapotrzebowanie dzienne (utrzymanie wagi)', v: Math.round(tdee) + ' kcal', big: true },\n        { l: 'Podstawowa przemiana materii (BMR)', v: Math.round(bmr) + ' kcal' },\n        { l: 'Nadwyżka kaloryczna (+10%)', v: Math.round(tdee * 1.1) + ' kcal' },\n        { l: 'Umiarkowany deficyt (−10%)', v: Math.round(tdee * 0.9) + ' kcal' }\n      ], note: 'To szacunek. Nie jest to zalecenie dietetyczne. Nie jedz regularnie poniżej swojego BMR bez konsultacji z lekarzem lub dietetykiem.' };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

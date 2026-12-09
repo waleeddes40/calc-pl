@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Przelicznik walut – kursy średnie NBP na żywo</title>
+<meta name="description" content="Darmowy przelicznik walut z kursami średnimi NBP. Przelicz złote na euro, dolary, funty, franki i odwrotnie.">
+<meta property="og:title" content="Przelicznik walut – kursy średnie NBP na żywo">
+<meta property="og:description" content="Darmowy przelicznik walut z kursami średnimi NBP. Przelicz złote na euro, dolary, funty, franki i odwrotnie.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Dlaczego kurs w kantorze jest inny?","acceptedAnswer":{"@type":"Answer","text":"Kantory i banki stosują osobne kursy kupna i sprzedaży z marżą. Kurs średni NBP służy do rozliczeń i porównań."}},{"@type":"Question","name":"Jak często aktualizują się kursy?","acceptedAnswer":{"@type":"Answer","text":"Tabela A jest publikowana przez NBP w dni robocze."}},{"@type":"Question","name":"Czy mogę przeliczyć kryptowaluty?","acceptedAnswer":{"@type":"Answer","text":"Nie, ten kalkulator obsługuje tylko waluty z tabeli NBP."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Finanse","item":"/finanse"},{"@type":"ListItem","position":3,"name":"Przelicznik walut"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/finanse">Finanse</a><span>›</span><span class="cur">Przelicznik walut</span></nav>
+  <h1 class="ph">Przelicznik walut</h1>
+  <p class="lead pl">Kursy średnie NBP: EUR, USD, GBP, CHF i inne.</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik ma charakter orientacyjny i nie stanowi porady finansowej, podatkowej ani oferty. Przy ważnych decyzjach skonsultuj się z doradcą.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Przelicznik walut korzysta z oficjalnych kursów średnich Narodowego Banku Polskiego (tabela A). Wybierz dwie waluty, wpisz kwotę i od razu zobaczysz wynik.</p>
+    <h2>Jak liczymy</h2>
+    <p>Kwotę zamieniamy na złote według kursu średniego waluty źródłowej, a potem na walutę docelową według jej kursu średniego. Dzięki temu możesz przeliczać dowolne pary, także bez złotego.</p>
+    <p>Kursy NBP są ogłaszane w dni robocze. W weekendy i święta obowiązuje ostatni opublikowany kurs.</p>
+    <h2>Przykład</h2>
+    <p>100 EUR przy kursie średnim 4,25 zł to 425 zł. Rzeczywisty kurs w kantorze będzie nieco inny.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Dlaczego kurs w kantorze jest inny?</summary><p>Kantory i banki stosują osobne kursy kupna i sprzedaży z marżą. Kurs średni NBP służy do rozliczeń i porównań.</p></details>
+      <details><summary>Jak często aktualizują się kursy?</summary><p>Tabela A jest publikowana przez NBP w dni robocze.</p></details>
+      <details><summary>Czy mogę przeliczyć kryptowaluty?</summary><p>Nie, ten kalkulator obsługuje tylko waluty z tabeli NBP.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/pensja-brutto-netto"><b>Kalkulator pensji brutto na netto</b><small>Ile zostaje „na rękę” z pensji brutto (umowa o pracę, 2026)</small></a>
+      <a href="/pensja-netto-brutto"><b>Kalkulator pensji netto na brutto</b><small>Jakie brutto musisz negocjować, by dostać wymagane netto</small></a>
+      <a href="/kalkulator-kredytu-hipotecznego"><b>Kalkulator kredytu hipotecznego</b><small>Rata, całkowity koszt odsetek i harmonogram spłaty</small></a>
+      <a href="/kalkulator-kredytu-gotowkowego"><b>Kalkulator kredytu gotówkowego</b><small>Rata, całkowity koszt i przybliżone RRSO kredytu gotówkowego</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"amount","label":"Kwota","type":"number","def":100},{"id":"from","label":"Z waluty","type":"select","def":"PLN","options":[["PLN","PLN – złoty"],["EUR","EUR – euro"],["USD","USD – dolar amerykański"],["GBP","GBP – funt szterling"],["CHF","CHF – frank szwajcarski"],["CZK","CZK – korona czeska"],["NOK","NOK – korona norweska"],["SEK","SEK – korona szwedzka"],["DKK","DKK – korona duńska"]]},{"id":"to","label":"Na walutę","type":"select","def":"EUR","options":[["PLN","PLN – złoty"],["EUR","EUR – euro"],["USD","USD – dolar amerykański"],["GBP","GBP – funt szterling"],["CHF","CHF – frank szwajcarski"],["CZK","CZK – korona czeska"],["NOK","NOK – korona norweska"],["SEK","SEK – korona szwedzka"],["DKK","DKK – korona duńska"]]}],"compute":"(v) => {\n      const a = RATES[v.from], b = RATES[v.to];\n      if (!a || !b) return { error: 'Brak kursu dla wybranej waluty.' };\n      const res = v.amount * a / b;\n      return {\n        rows: [\n          { l: num(v.amount) + ' ' + v.from + ' to', v: num(res) + ' ' + v.to, big: true },\n          { l: '1 ' + v.from + ' =', v: num(a / b, 4) + ' ' + v.to },\n          { l: '1 ' + v.to + ' =', v: num(b / a, 4) + ' ' + v.from }\n        ],\n        note: RATES_INFO + ' To kursy średnie, a kantory i banki stosują własne kursy kupna i sprzedaży.'\n      };\n    }","needsRates":true};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

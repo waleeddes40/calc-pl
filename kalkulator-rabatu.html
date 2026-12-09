@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Kalkulator rabatu – cena po obniżce i zniżka</title>
+<meta name="description" content="Oblicz cenę po rabacie oraz ile oszczędzasz. Obsługuje także drugi rabat, np. dodatkowe −20% przy kasie.">
+<meta property="og:title" content="Kalkulator rabatu – cena po obniżce i zniżka">
+<meta property="og:description" content="Oblicz cenę po rabacie oraz ile oszczędzasz. Obsługuje także drugi rabat, np. dodatkowe −20% przy kasie.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy dwa rabaty 20% to 40%?","acceptedAnswer":{"@type":"Answer","text":"Nie. To 36%, bo drugi rabat liczy się od ceny już obniżonej."}},{"@type":"Question","name":"Jak policzyć rabat, gdy znam obie ceny?","acceptedAnswer":{"@type":"Answer","text":"Użyj kalkulatora procentowego i wybierz zmianę procentową."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Matematyka","item":"/matematyka"},{"@type":"ListItem","position":3,"name":"Kalkulator rabatu"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/matematyka">Matematyka</a><span>›</span><span class="cur">Kalkulator rabatu</span></nav>
+  <h1 class="ph">Kalkulator rabatu</h1>
+  <p class="lead pl">Cena po rabacie i kwota oszczędności.</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik jest orientacyjny i służy wyłącznie celom informacyjnym.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Przecena w sklepie lub kod rabatowy? Wpisz cenę i rabat, a zobaczysz cenę końcową oraz kwotę oszczędności. Możesz dodać drugi rabat, który zostanie policzony od ceny już obniżonej.</p>
+    <h2>Jak liczymy</h2>
+    <p>Cena po rabacie = cena × (1 − rabat/100). Dla dwóch rabatów mnożymy kolejno przez oba współczynniki.</p>
+    <p>Łączny rabat jest niższy niż suma dwóch rabatów, bo drugi jest liczony od mniejszej kwoty.</p>
+    <h2>Przykład</h2>
+    <p>Produkt za 250 zł z rabatem 30% kosztuje 175 zł. Dodatkowe 10% zniżki obniża cenę do 157,50 zł, czyli łącznie 37%.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Czy dwa rabaty 20% to 40%?</summary><p>Nie. To 36%, bo drugi rabat liczy się od ceny już obniżonej.</p></details>
+      <details><summary>Jak policzyć rabat, gdy znam obie ceny?</summary><p>Użyj kalkulatora procentowego i wybierz zmianę procentową.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/kalkulator-vat"><b>Kalkulator VAT</b><small>Przelicz kwotę netto na brutto i odwrotnie (23%, 8%, 5%, 0%)</small></a>
+      <a href="/kalkulator-procentowy"><b>Kalkulator procentowy</b><small>Procent z liczby, zmiana procentowa, podwyżka i obniżka</small></a>
+      <a href="/kalkulator-napiwku"><b>Kalkulator napiwku</b><small>Napiwek i kwota na osobę przy podziale rachunku</small></a>
+      <a href="/przelicznik-jednostek"><b>Przelicznik jednostek</b><small>Przelicz kilometry na mile, kilogramy na funty, stopnie C na F i inne</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"price","label":"Cena początkowa","type":"number","def":250,"unit":"zł"},{"id":"d1","label":"Rabat","type":"number","def":30,"unit":"%"},{"id":"d2","label":"Dodatkowy rabat (opcjonalnie)","type":"number","def":0,"unit":"%"}],"compute":"(v) => {\n      const after = v.price * (1 - v.d1 / 100) * (1 - v.d2 / 100);\n      const total = (1 - after / v.price) * 100;\n      return { rows: [\n        { l: 'Cena po rabacie', v: pln(after), big: true },\n        { l: 'Oszczędzasz', v: pln(v.price - after) },\n        { l: 'Łączny rabat', v: pct(v.price > 0 ? total : 0) }\n      ], note: 'Dwa rabaty nie sumują się, tylko liczone są kolejno: drugi od ceny już obniżonej.' };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

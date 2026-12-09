@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Kalkulator BMI – oblicz wskaźnik masy ciała</title>
+<meta name="description" content="Oblicz BMI na podstawie wzrostu i wagi. Sprawdź kategorię według WHO i zakres masy ciała dla Twojego wzrostu.">
+<meta property="og:title" content="Kalkulator BMI – oblicz wskaźnik masy ciała">
+<meta property="og:description" content="Oblicz BMI na podstawie wzrostu i wagi. Sprawdź kategorię według WHO i zakres masy ciała dla Twojego wzrostu.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy BMI jest dokładne?","acceptedAnswer":{"@type":"Answer","text":"To tylko orientacyjny wskaźnik. Nie rozróżnia tkanki tłuszczowej i mięśniowej. Sportowcy mogą mieć wysokie BMI bez nadmiaru tłuszczu."}},{"@type":"Question","name":"Czy BMI dotyczy dzieci?","acceptedAnswer":{"@type":"Answer","text":"Nie. U dzieci i młodzieży wynik ocenia się na siatkach centylowych. Skonsultuj się z pediatrą."}},{"@type":"Question","name":"Co zrobić, jeśli wynik jest poza normą?","acceptedAnswer":{"@type":"Answer","text":"Porozmawiaj z lekarzem lub dietetykiem. Sam wynik BMI nie jest diagnozą."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Zdrowie","item":"/zdrowie"},{"@type":"ListItem","position":3,"name":"Kalkulator BMI"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/zdrowie">Zdrowie</a><span>›</span><span class="cur">Kalkulator BMI</span></nav>
+  <h1 class="ph">Kalkulator BMI</h1>
+  <p class="lead pl">Wskaźnik masy ciała i zakres prawidłowej wagi.</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik ma charakter orientacyjny i nie stanowi diagnozy ani porady medycznej. W razie wątpliwości skonsultuj się z lekarzem lub dietetykiem.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>BMI (ang. Body Mass Index) to prosty wskaźnik określający stosunek masy ciała do wzrostu. Wpisz wagę i wzrost, a kalkulator poda wynik, kategorię według Światowej Organizacji Zdrowia i zakres wagi uznawany za prawidłowy.</p>
+    <h2>Jak liczymy</h2>
+    <p>BMI = masa ciała (kg) ÷ wzrost² (m). Przykładowo dla 72 kg i 175 cm: 72 ÷ (1,75 × 1,75) = 23,5.</p>
+    <p>Według WHO wynik 18,5–24,9 oznacza prawidłową masę ciała, 25–29,9 nadwagę, a od 30 otyłość. Wartości poniżej 18,5 wskazują niedowagę.</p>
+    <h2>Przykład</h2>
+    <p>Osoba o wzroście 175 cm i wadze 72 kg ma BMI około 23,5, czyli mieści się w normie.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Czy BMI jest dokładne?</summary><p>To tylko orientacyjny wskaźnik. Nie rozróżnia tkanki tłuszczowej i mięśniowej. Sportowcy mogą mieć wysokie BMI bez nadmiaru tłuszczu.</p></details>
+      <details><summary>Czy BMI dotyczy dzieci?</summary><p>Nie. U dzieci i młodzieży wynik ocenia się na siatkach centylowych. Skonsultuj się z pediatrą.</p></details>
+      <details><summary>Co zrobić, jeśli wynik jest poza normą?</summary><p>Porozmawiaj z lekarzem lub dietetykiem. Sam wynik BMI nie jest diagnozą.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/kalkulator-kalorii"><b>Kalkulator zapotrzebowania kalorycznego</b><small>Podstawowa przemiana materii i dzienne zapotrzebowanie energetyczne</small></a>
+      <a href="/kalkulator-makroskladnikow"><b>Kalkulator makroskładników</b><small>Podział kalorii na białko, węglowodany i tłuszcze (gramy)</small></a>
+      <a href="/kalkulator-terminu-porodu"><b>Kalkulator terminu porodu</b><small>Przewidywany termin porodu i tydzień ciąży</small></a>
+      <a href="/kalkulator-snu"><b>Kalkulator snu</b><small>Godziny zasypiania dopasowane do cykli snu</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"w","label":"Waga","type":"number","def":72,"unit":"kg"},{"id":"h","label":"Wzrost","type":"number","def":175,"unit":"cm"}],"compute":"(v) => {\n      if (v.w \u003c= 0 || v.h \u003c= 0) return { error: 'Wpisz wagę i wzrost.' };\n      const m = v.h / 100, bmi = v.w / (m * m);\n      const cat = bmi \u003c 16 ? 'Wygłodzenie' : bmi \u003c 17 ? 'Wychudzenie' : bmi \u003c 18.5 ? 'Niedowaga' : bmi \u003c 25 ? 'Prawidłowa masa ciała' : bmi \u003c 30 ? 'Nadwaga' : bmi \u003c 35 ? 'Otyłość I stopnia' : bmi \u003c 40 ? 'Otyłość II stopnia' : 'Otyłość III stopnia';\n      return { rows: [\n        { l: 'Twoje BMI', v: num(bmi, 1), big: true },\n        { l: 'Kategoria (WHO)', v: cat },\n        { l: 'Prawidłowa waga dla tego wzrostu', v: num(18.5 * m * m, 1) + ' – ' + num(24.9 * m * m, 1) + ' kg' }\n      ], note: 'BMI dotyczy dorosłych. Nie uwzględnia składu ciała (np. masy mięśniowej), wieku ani płci, więc to tylko orientacyjny wskaźnik, nie diagnoza.' };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Kalkulator dywidendy – dywidenda netto po podatku</title>
+<meta name="description" content="Oblicz dywidendę netto po podatku Belki oraz stopę dywidendy dla swojego portfela.">
+<meta property="og:title" content="Kalkulator dywidendy – dywidenda netto po podatku">
+<meta property="og:description" content="Oblicz dywidendę netto po podatku Belki oraz stopę dywidendy dla swojego portfela.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kto pobiera podatek od dywidendy?","acceptedAnswer":{"@type":"Answer","text":"W przypadku polskich spółek zwykle płatnik, czyli spółka lub biuro maklerskie, a ty nie musisz rozliczać go samodzielnie."}},{"@type":"Question","name":"Czy dywidenda jest gwarantowana?","acceptedAnswer":{"@type":"Answer","text":"Nie. Decyzję o wypłacie podejmuje walne zgromadzenie spółki."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Finanse","item":"/finanse"},{"@type":"ListItem","position":3,"name":"Kalkulator dywidendy"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/finanse">Finanse</a><span>›</span><span class="cur">Kalkulator dywidendy</span></nav>
+  <h1 class="ph">Kalkulator dywidendy</h1>
+  <p class="lead pl">Dywidenda netto po podatku 19% i stopa dywidendy.</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik ma charakter orientacyjny i nie stanowi porady finansowej, podatkowej ani oferty. Przy ważnych decyzjach skonsultuj się z doradcą.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Dywidenda to część zysku spółki wypłacana akcjonariuszom. W Polsce od dywidendy pobierany jest 19% podatku, więc na konto trafia mniej niż kwota ogłoszona przez spółkę.</p>
+    <h2>Jak liczymy</h2>
+    <p>Dywidendę brutto liczymy jako liczba akcji razy dywidenda na akcję. Podatek wynosi 19% i zwykle pobiera go biuro maklerskie.</p>
+    <p>Stopa dywidendy to dywidenda na akcję podzielona przez cenę akcji. Pokazujemy ją przed i po podatku.</p>
+    <h2>Przykład</h2>
+    <p>200 akcji po 2,50 zł dywidendy daje 500 zł brutto. Po podatku 19% (95 zł) wpłynie 405 zł.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Kto pobiera podatek od dywidendy?</summary><p>W przypadku polskich spółek zwykle płatnik, czyli spółka lub biuro maklerskie, a ty nie musisz rozliczać go samodzielnie.</p></details>
+      <details><summary>Czy dywidenda jest gwarantowana?</summary><p>Nie. Decyzję o wypłacie podejmuje walne zgromadzenie spółki.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/pensja-brutto-netto"><b>Kalkulator pensji brutto na netto</b><small>Ile zostaje „na rękę” z pensji brutto (umowa o pracę, 2026)</small></a>
+      <a href="/pensja-netto-brutto"><b>Kalkulator pensji netto na brutto</b><small>Jakie brutto musisz negocjować, by dostać wymagane netto</small></a>
+      <a href="/kalkulator-kredytu-hipotecznego"><b>Kalkulator kredytu hipotecznego</b><small>Rata, całkowity koszt odsetek i harmonogram spłaty</small></a>
+      <a href="/kalkulator-kredytu-gotowkowego"><b>Kalkulator kredytu gotówkowego</b><small>Rata, całkowity koszt i przybliżone RRSO kredytu gotówkowego</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"qty","label":"Liczba akcji","type":"number","def":200},{"id":"dps","label":"Dywidenda na jedną akcję","type":"number","def":2.5,"unit":"zł"},{"id":"price","label":"Cena akcji","type":"number","def":60,"unit":"zł"}],"compute":"(v) => {\n      const gross = v.qty * v.dps, tax = gross * CFG.belka;\n      return {\n        rows: [\n          { l: 'Dywidenda netto', v: pln(gross - tax), big: true },\n          { l: 'Dywidenda brutto', v: pln(gross) },\n          { l: 'Podatek 19%', v: pln(tax) },\n          { l: 'Stopa dywidendy brutto', v: pct(v.price > 0 ? v.dps / v.price * 100 : 0) },\n          { l: 'Stopa dywidendy netto', v: pct(v.price > 0 ? v.dps * (1 - CFG.belka) / v.price * 100 : 0) }\n        ],\n        note: 'Dla spółek zagranicznych obowiązują dodatkowe zasady dotyczące podatku u źródła.'\n      };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

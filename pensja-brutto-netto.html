@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Pensja brutto netto – kalkulator wynagrodzeń 2026</title>
+<meta name="description" content="Kalkulator wynagrodzeń 2026: przelicz pensję brutto na netto dla umowy o pracę. Składki ZUS, zdrowotna, podatek PIT, PPK i koszt pracodawcy.">
+<meta property="og:title" content="Pensja brutto netto – kalkulator wynagrodzeń 2026">
+<meta property="og:description" content="Kalkulator wynagrodzeń 2026: przelicz pensję brutto na netto dla umowy o pracę. Składki ZUS, zdrowotna, podatek PIT, PPK i koszt pracodawcy.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czym różni się brutto od netto?","acceptedAnswer":{"@type":"Answer","text":"Brutto to kwota z umowy, przed pomniejszeniem o składki i podatek. Netto to kwota, którą dostajesz na konto po wszystkich potrąceniach."}},{"@type":"Question","name":"Dlaczego netto zmienia się w ciągu roku?","acceptedAnswer":{"@type":"Answer","text":"Przy wyższych zarobkach rośnie podatek po przekroczeniu progu 120 000 zł, a składki emerytalna i rentowa przestają być naliczane po osiągnięciu rocznego limitu. Dlatego tabela pokazuje każdy miesiąc osobno."}},{"@type":"Question","name":"Co to jest koszt pracodawcy?","acceptedAnswer":{"@type":"Answer","text":"To suma wynagrodzenia brutto i składek płaconych przez firmę: emerytalnej, rentowej, wypadkowej, na Fundusz Pracy i FGŚP. Przyjęliśmy składkę wypadkową 1,67%."}},{"@type":"Question","name":"Czy kalkulator uwzględnia umowę zlecenie lub B2B?","acceptedAnswer":{"@type":"Answer","text":"Nie, ten kalkulator dotyczy umowy o pracę. Zasady dla zlecenia i działalności gospodarczej są inne."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Finanse","item":"/finanse"},{"@type":"ListItem","position":3,"name":"Kalkulator pensji brutto na netto"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/finanse">Finanse</a><span>›</span><span class="cur">Kalkulator pensji brutto na netto</span></nav>
+  <h1 class="ph">Kalkulator pensji brutto na netto</h1>
+  <p class="lead pl">Ile zostaje „na rękę” z pensji brutto (umowa o pracę, 2026).</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik ma charakter orientacyjny i nie stanowi porady finansowej, podatkowej ani oferty. Przy ważnych decyzjach skonsultuj się z doradcą.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Ten kalkulator pokazuje, ile faktycznie dostaniesz na konto z pensji brutto, jeśli pracujesz na umowie o pracę. Wystarczy wpisać kwotę brutto z umowy i zaznaczyć kilka opcji, a od razu zobaczysz składki ZUS, składkę zdrowotną, zaliczkę na PIT oraz kwotę netto. Dodatkowo policzymy koszt pracodawcy, czyli ile firma wydaje łącznie na Twoje zatrudnienie.</p>
+    <h2>Jak liczymy</h2>
+    <p>Od wynagrodzenia brutto odejmowane są składki społeczne pracownika: emerytalna 9,76%, rentowa 1,5% i chorobowa 2,45%, razem 13,71%. Od tego, co zostaje, liczona jest składka zdrowotna w wysokości 9%.</p>
+    <p>Podatek dochodowy liczymy narastająco od początku roku. Podstawą jest przychód pomniejszony o składki społeczne i koszty uzyskania przychodu (250 zł lub 300 zł miesięcznie). Stawka wynosi 12% do 120 000 zł rocznie i 32% od nadwyżki, a kwota zmniejszająca podatek to 3 600 zł rocznie (300 zł miesięcznie), jeśli złożysz PIT-2.</p>
+    <p>Gdy wybierzesz PPK, od brutto odliczamy dodatkowo 2% wpłaty pracownika. Wpłata pracodawcy (1,5%) jest dla Ciebie dochodem opodatkowanym, więc zwiększa podstawę podatku.</p>
+    <h2>Przykład</h2>
+    <p>Przy pensji 8 000 zł brutto, standardowych kosztach i PIT-2, składki społeczne wynoszą około 1 096,80 zł, zdrowotna około 621,29 zł, a zaliczka na PIT około 498 zł. Netto zostaje więc mniej więcej 5 784 zł miesięcznie.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Czym różni się brutto od netto?</summary><p>Brutto to kwota z umowy, przed pomniejszeniem o składki i podatek. Netto to kwota, którą dostajesz na konto po wszystkich potrąceniach.</p></details>
+      <details><summary>Dlaczego netto zmienia się w ciągu roku?</summary><p>Przy wyższych zarobkach rośnie podatek po przekroczeniu progu 120 000 zł, a składki emerytalna i rentowa przestają być naliczane po osiągnięciu rocznego limitu. Dlatego tabela pokazuje każdy miesiąc osobno.</p></details>
+      <details><summary>Co to jest koszt pracodawcy?</summary><p>To suma wynagrodzenia brutto i składek płaconych przez firmę: emerytalnej, rentowej, wypadkowej, na Fundusz Pracy i FGŚP. Przyjęliśmy składkę wypadkową 1,67%.</p></details>
+      <details><summary>Czy kalkulator uwzględnia umowę zlecenie lub B2B?</summary><p>Nie, ten kalkulator dotyczy umowy o pracę. Zasady dla zlecenia i działalności gospodarczej są inne.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/pensja-netto-brutto"><b>Kalkulator pensji netto na brutto</b><small>Jakie brutto musisz negocjować, by dostać wymagane netto</small></a>
+      <a href="/kalkulator-kredytu-hipotecznego"><b>Kalkulator kredytu hipotecznego</b><small>Rata, całkowity koszt odsetek i harmonogram spłaty</small></a>
+      <a href="/kalkulator-kredytu-gotowkowego"><b>Kalkulator kredytu gotówkowego</b><small>Rata, całkowity koszt i przybliżone RRSO kredytu gotówkowego</small></a>
+      <a href="/kalkulator-odsetek-skladanych"><b>Kalkulator odsetek składanych</b><small>Procent składany z regularnymi wpłatami</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"gross","label":"Wynagrodzenie brutto miesięcznie","type":"number","def":8000,"unit":"zł"},{"id":"kup","label":"Koszty uzyskania przychodu","type":"select","num":true,"def":250,"options":[[250,"Podstawowe (250 zł / mies.)"],[300,"Podwyższone (300 zł / mies.)"]],"hint":"Podwyższone przysługują, gdy mieszkasz poza miejscowością pracy."},{"id":"pit2","label":"Kwota zmniejszająca podatek (PIT-2)","type":"select","def":"tak","options":[["tak","Tak, złożyłem PIT-2"],["nie","Nie"]],"hint":"Daje 300 zł mniej podatku miesięcznie (3 600 zł rocznie)."},{"id":"ppk","label":"PPK (2% pracownik, 1,5% pracodawca)","type":"select","def":"nie","options":[["nie","Nie uczestniczę"],["tak","Uczestniczę"]]}],"compute":"(v) => {\n      if (v.gross \u003c= 0) return { error: 'Wpisz kwotę brutto większą od zera.' };\n      const o = { kup: v.kup, pit2: v.pit2 === 'tak', ppk: v.ppk === 'tak' };\n      const p = payroll(v.gross, o);\n      const m = p[0];\n      const year = p.reduce((s, x) => s + x.net, 0);\n      return {\n        rows: [\n          { l: 'Wynagrodzenie netto (pierwszy miesiąc)', v: pln(m.net), big: true },\n          { l: 'Składki społeczne (ZUS)', v: pln(m.spolecz) },\n          { l: 'Składka zdrowotna', v: pln(m.zdrowotna) },\n          { l: 'Zaliczka na podatek PIT', v: pln(m.pit) },\n          { l: 'PPK pracownika', v: pln(m.ppkEmp) },\n          { l: 'Koszt pracodawcy', v: pln(employerCost(v.gross, o)) },\n          { l: 'Netto w całym roku', v: pln(year) },\n          { l: 'Średnio miesięcznie', v: pln(year / 12) }\n        ],\n        table: { title: 'Wynagrodzenie w kolejnych miesiącach', head: ['Mies.', 'Brutto', 'ZUS', 'Zdrowotna', 'PIT', 'Netto'], rows: p.map(x => [x.m, pln(x.gross), pln(x.spolecz), pln(x.zdrowotna), pln(x.pit), pln(x.net)]) },\n        note: 'Obliczenia dla umowy o pracę, zasady z roku 2026. Przy wysokich zarobkach netto zmienia się w ciągu roku (limit składek ZUS i drugi próg podatkowy). Wynik jest orientacyjny.'\n      };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

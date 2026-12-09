@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Kalkulator inflacji – wartość pieniądza w czasie</title>
+<meta name="description" content="Kalkulator inflacji: sprawdź, ile będzie warta dziś kwota za kilka lat i ile potrzebujesz, by utrzymać siłę nabywczą.">
+<meta property="og:title" content="Kalkulator inflacji – wartość pieniądza w czasie">
+<meta property="og:description" content="Kalkulator inflacji: sprawdź, ile będzie warta dziś kwota za kilka lat i ile potrzebujesz, by utrzymać siłę nabywczą.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Jaką inflację wpisać?","acceptedAnswer":{"@type":"Answer","text":"Użyj własnego założenia, np. 2,5%, 4% lub 6%. Bieżące dane publikuje GUS."}},{"@type":"Question","name":"Jak chronić oszczędności przed inflacją?","acceptedAnswer":{"@type":"Answer","text":"Rozważ lokaty, obligacje indeksowane inflacją lub inne instrumenty. Każdy ma swoje ryzyko i koszty."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Finanse","item":"/finanse"},{"@type":"ListItem","position":3,"name":"Kalkulator inflacji"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/finanse">Finanse</a><span>›</span><span class="cur">Kalkulator inflacji</span></nav>
+  <h1 class="ph">Kalkulator inflacji</h1>
+  <p class="lead pl">Ile będą warte Twoje pieniądze przy danej inflacji.</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik ma charakter orientacyjny i nie stanowi porady finansowej, podatkowej ani oferty. Przy ważnych decyzjach skonsultuj się z doradcą.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Inflacja sprawia, że za tę samą kwotę kupisz z czasem mniej. Kalkulator pokazuje to na liczbach: ile będą warte oszczędności za kilka lat i ile będzie kosztować to, co dziś kupisz za wybraną kwotę.</p>
+    <h2>Jak liczymy</h2>
+    <p>Przyjmujemy stałą średnią inflację roczną i podnosimy ją do potęgi równej liczbie lat. Ten współczynnik określa, ile razy wzrosną ceny.</p>
+    <p>Siłę nabywczą dzisiejszej kwoty dzielimy przez ten współczynnik, a przyszły koszt koszyka zakupów mnożymy przez niego.</p>
+    <h2>Przykład</h2>
+    <p>Przy inflacji 4% przez 10 lat 10 000 zł traci około jedną trzecią siły nabywczej i odpowiada dzisiejszym mniej więcej 6 760 zł.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Jaką inflację wpisać?</summary><p>Użyj własnego założenia, np. 2,5%, 4% lub 6%. Bieżące dane publikuje GUS.</p></details>
+      <details><summary>Jak chronić oszczędności przed inflacją?</summary><p>Rozważ lokaty, obligacje indeksowane inflacją lub inne instrumenty. Każdy ma swoje ryzyko i koszty.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/pensja-brutto-netto"><b>Kalkulator pensji brutto na netto</b><small>Ile zostaje „na rękę” z pensji brutto (umowa o pracę, 2026)</small></a>
+      <a href="/pensja-netto-brutto"><b>Kalkulator pensji netto na brutto</b><small>Jakie brutto musisz negocjować, by dostać wymagane netto</small></a>
+      <a href="/kalkulator-kredytu-hipotecznego"><b>Kalkulator kredytu hipotecznego</b><small>Rata, całkowity koszt odsetek i harmonogram spłaty</small></a>
+      <a href="/kalkulator-kredytu-gotowkowego"><b>Kalkulator kredytu gotówkowego</b><small>Rata, całkowity koszt i przybliżone RRSO kredytu gotówkowego</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"amount","label":"Kwota","type":"number","def":10000,"unit":"zł"},{"id":"infl","label":"Średnia roczna inflacja","type":"number","def":4,"unit":"%"},{"id":"years","label":"Liczba lat","type":"number","def":10,"unit":"lat"}],"compute":"(v) => {\n      if (v.years \u003c= 0) return { error: 'Wpisz liczbę lat większą od zera.' };\n      const f = Math.pow(1 + v.infl / 100, v.years);\n      return {\n        rows: [\n          { l: 'Siła nabywcza kwoty za ' + v.years + ' lat (w dzisiejszych cenach)', v: pln(v.amount / f), big: true },\n          { l: 'Utrata wartości', v: pct((1 - 1 / f) * 100) },\n          { l: 'Tyle będzie kosztować to, co dziś kupisz za ' + pln(v.amount), v: pln(v.amount * f) }\n        ],\n        note: 'Wynik opiera się na założonej, stałej inflacji. Rzeczywista inflacja zmienia się z roku na rok.'\n      };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

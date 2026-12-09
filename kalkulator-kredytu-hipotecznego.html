@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Kalkulator kredytu hipotecznego – rata, odsetki, harmonogram</title>
+<meta name="description" content="Oblicz ratę kredytu hipotecznego: równe lub malejące raty, całkowity koszt odsetek i roczne podsumowanie spłaty. Szybko i bez rejestracji.">
+<meta property="og:title" content="Kalkulator kredytu hipotecznego – rata, odsetki, harmonogram">
+<meta property="og:description" content="Oblicz ratę kredytu hipotecznego: równe lub malejące raty, całkowity koszt odsetek i roczne podsumowanie spłaty. Szybko i bez rejestracji.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Jaka rata jest lepsza, równa czy malejąca?","acceptedAnswer":{"@type":"Answer","text":"Raty malejące kosztują mniej w sumie, ale są wyższe na początku, co obniża zdolność kredytową. Równe raty są łatwiejsze do planowania."}},{"@type":"Question","name":"Czy kalkulator uwzględnia WIBOR i marżę?","acceptedAnswer":{"@type":"Answer","text":"Wpisujesz łączne oprocentowanie, czyli stawkę referencyjną razem z marżą banku. Jeśli oprocentowanie jest zmienne, rata będzie się zmieniać."}},{"@type":"Question","name":"Czy w wyniku są dodatkowe koszty?","acceptedAnswer":{"@type":"Answer","text":"Nie. Do kosztu kredytu bank doliczy zwykle prowizję, ubezpieczenia i opłaty. Sprawdź je w ofercie."}},{"@type":"Question","name":"Czy mogę sprawdzić nadpłatę?","acceptedAnswer":{"@type":"Answer","text":"Ten kalkulator nie liczy nadpłat. Możesz jednak obniżyć okres kredytowania i porównać wynik."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Finanse","item":"/finanse"},{"@type":"ListItem","position":3,"name":"Kalkulator kredytu hipotecznego"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/finanse">Finanse</a><span>›</span><span class="cur">Kalkulator kredytu hipotecznego</span></nav>
+  <h1 class="ph">Kalkulator kredytu hipotecznego</h1>
+  <p class="lead pl">Rata, całkowity koszt odsetek i harmonogram spłaty.</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik ma charakter orientacyjny i nie stanowi porady finansowej, podatkowej ani oferty. Przy ważnych decyzjach skonsultuj się z doradcą.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Kalkulator kredytu hipotecznego pomoże Ci sprawdzić, jaką ratę zapłacisz co miesiąc i ile łącznie kosztują odsetki. Wpisz kwotę kredytu, oprocentowanie i okres spłaty, a zobaczysz wynik oraz roczne podsumowanie harmonogramu.</p>
+    <h2>Jak liczymy</h2>
+    <p>W racie równej (annuitetowej) każda rata ma tę samą wysokość, ale na początku większą jej część stanowią odsetki, a z czasem rośnie udział kapitału. Wzór to: rata = K × r / (1 − (1 + r)^−n), gdzie K to kwota kredytu, r to oprocentowanie miesięczne, a n liczba rat.</p>
+    <p>W racie malejącej część kapitałowa jest stała (kwota kredytu podzielona przez liczbę rat), a odsetki liczone są od malejącego salda. Dlatego raty są na początku wyższe, a później coraz niższe, a łączny koszt odsetek jest mniejszy.</p>
+    <h2>Przykład</h2>
+    <p>Dla kredytu 500 000 zł na 25 lat przy 7,5% rata równa wynosi około 3 695 zł miesięcznie, a suma odsetek przekracza 600 000 zł.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Jaka rata jest lepsza, równa czy malejąca?</summary><p>Raty malejące kosztują mniej w sumie, ale są wyższe na początku, co obniża zdolność kredytową. Równe raty są łatwiejsze do planowania.</p></details>
+      <details><summary>Czy kalkulator uwzględnia WIBOR i marżę?</summary><p>Wpisujesz łączne oprocentowanie, czyli stawkę referencyjną razem z marżą banku. Jeśli oprocentowanie jest zmienne, rata będzie się zmieniać.</p></details>
+      <details><summary>Czy w wyniku są dodatkowe koszty?</summary><p>Nie. Do kosztu kredytu bank doliczy zwykle prowizję, ubezpieczenia i opłaty. Sprawdź je w ofercie.</p></details>
+      <details><summary>Czy mogę sprawdzić nadpłatę?</summary><p>Ten kalkulator nie liczy nadpłat. Możesz jednak obniżyć okres kredytowania i porównać wynik.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/pensja-brutto-netto"><b>Kalkulator pensji brutto na netto</b><small>Ile zostaje „na rękę” z pensji brutto (umowa o pracę, 2026)</small></a>
+      <a href="/pensja-netto-brutto"><b>Kalkulator pensji netto na brutto</b><small>Jakie brutto musisz negocjować, by dostać wymagane netto</small></a>
+      <a href="/kalkulator-kredytu-gotowkowego"><b>Kalkulator kredytu gotówkowego</b><small>Rata, całkowity koszt i przybliżone RRSO kredytu gotówkowego</small></a>
+      <a href="/kalkulator-odsetek-skladanych"><b>Kalkulator odsetek składanych</b><small>Procent składany z regularnymi wpłatami</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"amount","label":"Kwota kredytu","type":"number","def":500000,"unit":"zł"},{"id":"rate","label":"Oprocentowanie roczne","type":"number","def":7.5,"unit":"%"},{"id":"years","label":"Okres kredytowania","type":"number","def":25,"unit":"lat"},{"id":"type","label":"Rodzaj rat","type":"select","def":"rowne","options":[["rowne","Równe (annuitetowe)"],["malejace","Malejące"]]}],"compute":"(v) => {\n      const P = v.amount, n = Math.round(v.years * 12), r = v.rate / 100 / 12;\n      if (P \u003c= 0 || n \u003c= 0) return { error: 'Wpisz kwotę kredytu i okres większe od zera.' };\n      let balance = P, totalInt = 0, first = 0, last = 0;\n      const years = {};\n      const pmtEq = annuity(P, v.rate, n);\n      for (let k = 1; k \u003c= n; k++) {\n        const interest = balance * r;\n        const principal = v.type === 'rowne' ? pmtEq - interest : P / n;\n        const pay = principal + interest;\n        if (k === 1) first = pay;\n        if (k === n) last = pay;\n        balance = Math.max(0, balance - principal);\n        totalInt += interest;\n        const y = Math.ceil(k / 12);\n        years[y] = years[y] || { p: 0, i: 0, b: 0 };\n        years[y].p += principal; years[y].i += interest; years[y].b = balance;\n      }\n      const rows = [\n        { l: v.type === 'rowne' ? 'Miesięczna rata' : 'Pierwsza rata', v: pln(first), big: true }\n      ];\n      if (v.type !== 'rowne') rows.push({ l: 'Ostatnia rata', v: pln(last) });\n      rows.push({ l: 'Suma odsetek', v: pln(totalInt) }, { l: 'Całkowity koszt kredytu', v: pln(P + totalInt) });\n      return {\n        rows,\n        table: { title: 'Spłata w kolejnych latach', head: ['Rok', 'Kapitał', 'Odsetki', 'Saldo'], rows: Object.keys(years).map(y => [y, pln(years[y].p), pln(years[y].i), pln(years[y].b)]) },\n        note: 'Obliczenia nie uwzględniają prowizji, ubezpieczeń ani zmiany oprocentowania w czasie. Ostateczną ratę poda bank.'\n      };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

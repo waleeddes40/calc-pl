@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Kalkulator owulacji – dni płodne i następna miesiączka</title>
+<meta name="description" content="Oblicz przybliżony dzień owulacji, dni płodne i datę następnej miesiączki na podstawie długości cyklu.">
+<meta property="og:title" content="Kalkulator owulacji – dni płodne i następna miesiączka">
+<meta property="og:description" content="Oblicz przybliżony dzień owulacji, dni płodne i datę następnej miesiączki na podstawie długości cyklu.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy kalkulator pomoże uniknąć ciąży?","acceptedAnswer":{"@type":"Answer","text":"Nie. To tylko szacunek i nie zastępuje antykoncepcji."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Zdrowie","item":"/zdrowie"},{"@type":"ListItem","position":3,"name":"Kalkulator owulacji"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/zdrowie">Zdrowie</a><span>›</span><span class="cur">Kalkulator owulacji</span></nav>
+  <h1 class="ph">Kalkulator owulacji</h1>
+  <p class="lead pl">Przybliżona data owulacji i okno płodności.</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik ma charakter orientacyjny i nie stanowi diagnozy ani porady medycznej. W razie wątpliwości skonsultuj się z lekarzem lub dietetykiem.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Owulacja to moment uwolnienia komórki jajowej. Kalkulator szacuje go na podstawie długości cyklu, a także pokazuje okno płodności.</p>
+    <h2>Jak liczymy</h2>
+    <p>Owulacja zwykle występuje około 14 dni przed następną miesiączką. Okno płodności obejmuje 5 dni przed owulacją i dzień po niej, bo plemniki mogą przeżyć kilka dni.</p>
+    <h2>Przykład</h2>
+    <p>Przy cyklu 28-dniowym i miesiączce rozpoczynającej się 1. dnia miesiąca owulacja wypada około 15. dnia.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Czy kalkulator pomoże uniknąć ciąży?</summary><p>Nie. To tylko szacunek i nie zastępuje antykoncepcji.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/kalkulator-bmi"><b>Kalkulator BMI</b><small>Wskaźnik masy ciała i zakres prawidłowej wagi</small></a>
+      <a href="/kalkulator-kalorii"><b>Kalkulator zapotrzebowania kalorycznego</b><small>Podstawowa przemiana materii i dzienne zapotrzebowanie energetyczne</small></a>
+      <a href="/kalkulator-makroskladnikow"><b>Kalkulator makroskładników</b><small>Podział kalorii na białko, węglowodany i tłuszcze (gramy)</small></a>
+      <a href="/kalkulator-terminu-porodu"><b>Kalkulator terminu porodu</b><small>Przewidywany termin porodu i tydzień ciąży</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"lmp","label":"Pierwszy dzień ostatniej miesiączki","type":"date","def":"today"},{"id":"cycle","label":"Długość cyklu","type":"number","def":28,"unit":"dni"}],"compute":"(v) => {\n      const d = parseDate(v.lmp);\n      if (!d || v.cycle \u003c 21 || v.cycle > 40) return { error: 'Wybierz datę i wpisz długość cyklu od 21 do 40 dni.' };\n      const ov = addDays(d, v.cycle - 14);\n      return { rows: [\n        { l: 'Przewidywana owulacja', v: dateStr(ov), big: true },\n        { l: 'Okno płodności', v: dateShort(addDays(ov, -5)) + ' – ' + dateShort(addDays(ov, 1)) },\n        { l: 'Następna miesiączka', v: dateStr(addDays(d, v.cycle)) }\n      ], note: 'To metoda kalendarzowa i przybliżenie. Nie jest metodą antykoncepcji i nie gwarantuje zajścia w ciążę. Przy nieregularnych cyklach skonsultuj się z lekarzem.' };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

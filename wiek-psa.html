@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Wiek psa w ludzkich latach – kalkulator</title>
+<meta name="description" content="Przelicz wiek psa na ludzkie lata z uwzględnieniem rozmiaru rasy: mała, średnia, duża lub olbrzymia.">
+<meta property="og:title" content="Wiek psa w ludzkich latach – kalkulator">
+<meta property="og:description" content="Przelicz wiek psa na ludzkie lata z uwzględnieniem rozmiaru rasy: mała, średnia, duża lub olbrzymia.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy duże psy żyją krócej?","acceptedAnswer":{"@type":"Answer","text":"Zazwyczaj tak. Duże i olbrzymie rasy starzeją się szybciej niż małe. Zapytaj weterynarza o opiekę dla starszego psa."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Zwierzęta","item":"/zwierzeta"},{"@type":"ListItem","position":3,"name":"Kalkulator wieku psa"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/zwierzeta">Zwierzęta</a><span>›</span><span class="cur">Kalkulator wieku psa</span></nav>
+  <h1 class="ph">Kalkulator wieku psa</h1>
+  <p class="lead pl">Wiek psa przeliczony na ludzkie lata.</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik jest orientacyjny. Dietę i opiekę nad zwierzęciem ustal z lekarzem weterynarii.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Mit „1 rok psa to 7 lat człowieka” jest zbyt uproszczony. Psy dojrzewają szybko w pierwszych latach, a później starzeją się wolniej lub szybciej w zależności od rozmiaru. Kalkulator uwzględnia te różnice.</p>
+    <h2>Jak liczymy</h2>
+    <p>Pierwszy rok psa odpowiada około 15 latom człowieka, drugi dodaje około 9. Każdy kolejny rok to od 4 lat (małe rasy) do 7 lat (olbrzymie) ludzkiego życia.</p>
+    <h2>Przykład</h2>
+    <p>Średni pies w wieku 6 lat odpowiada człowiekowi w wieku około 44 lat.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Czy duże psy żyją krócej?</summary><p>Zazwyczaj tak. Duże i olbrzymie rasy starzeją się szybciej niż małe. Zapytaj weterynarza o opiekę dla starszego psa.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/kalkulator-karmy"><b>Kalkulator karmy dla psa i kota</b><small>Dzienna porcja karmy w gramach</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"age","label":"Wiek psa","type":"number","def":6,"unit":"lat"},{"id":"size","label":"Rozmiar psa","type":"select","num":true,"def":5,"options":[[4,"Mały (do 10 kg)"],[5,"Średni (10–25 kg)"],[6,"Duży (25–45 kg)"],[7,"Olbrzymi (powyżej 45 kg)"]]}],"compute":"(v) => {\n      if (v.age \u003c= 0) return { error: 'Wpisz wiek psa.' };\n      const a = v.age;\n      const human = a \u003c= 1 ? a * 15 : a \u003c= 2 ? 15 + (a - 1) * 9 : 24 + (a - 2) * v.size;\n      return { rows: [{ l: 'Wiek w ludzkich latach', v: '≈ ' + num(human, 0) + ' lat', big: true }], note: 'To uproszczone przybliżenie. Tempo starzenia się zależy od rasy, zdrowia i stylu życia psa.' };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

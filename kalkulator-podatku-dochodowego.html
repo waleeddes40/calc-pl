@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Kalkulator podatku dochodowego PIT 2026 – skala i liniowy</title>
+<meta name="description" content="Oblicz roczny podatek dochodowy PIT 2026 według skali podatkowej i porównaj go z podatkiem liniowym 19%.">
+<meta property="og:title" content="Kalkulator podatku dochodowego PIT 2026 – skala i liniowy">
+<meta property="og:description" content="Oblicz roczny podatek dochodowy PIT 2026 według skali podatkowej i porównaj go z podatkiem liniowym 19%.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czym jest kwota wolna od podatku?","acceptedAnswer":{"@type":"Answer","text":"To 30 000 zł dochodu, od której w skali podatkowej nie płacisz podatku dzięki kwocie zmniejszającej 3 600 zł."}},{"@type":"Question","name":"Czy skala czy liniowy jest lepszy?","acceptedAnswer":{"@type":"Answer","text":"Zależy od dochodu, kosztów i składki zdrowotnej. Liniowy bywa korzystny przy wyższych dochodach, ale tracisz kwotę wolną."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Finanse","item":"/finanse"},{"@type":"ListItem","position":3,"name":"Kalkulator podatku dochodowego (PIT)"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/finanse">Finanse</a><span>›</span><span class="cur">Kalkulator podatku dochodowego (PIT)</span></nav>
+  <h1 class="ph">Kalkulator podatku dochodowego (PIT)</h1>
+  <p class="lead pl">Podatek PIT według skali 12% i 32% oraz porównanie z liniowym 19%.</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik ma charakter orientacyjny i nie stanowi porady finansowej, podatkowej ani oferty. Przy ważnych decyzjach skonsultuj się z doradcą.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Sprawdź, ile podatku dochodowego zapłacisz za rok według skali podatkowej obowiązującej w 2026 roku, i zobacz, jak wypada na tle stawki liniowej 19%.</p>
+    <h2>Jak liczymy</h2>
+    <p>Podstawę opodatkowania liczymy jako przychód minus koszty uzyskania i zapłacone składki społeczne. Do 120 000 zł podatek wynosi 12% (z kwotą zmniejszającą 3 600 zł, czyli efektywnie bez podatku do 30 000 zł), a od nadwyżki 32%.</p>
+    <p>Podatek liniowy to 19% podstawy, niezależnie od wysokości dochodu. Nie ma wtedy kwoty wolnej.</p>
+    <h2>Przykład</h2>
+    <p>Przychód 120 000 zł, koszty 3 000 zł i składki 16 452 zł dają podstawę około 100 548 zł, a podatek według skali około 8 466 zł.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Czym jest kwota wolna od podatku?</summary><p>To 30 000 zł dochodu, od której w skali podatkowej nie płacisz podatku dzięki kwocie zmniejszającej 3 600 zł.</p></details>
+      <details><summary>Czy skala czy liniowy jest lepszy?</summary><p>Zależy od dochodu, kosztów i składki zdrowotnej. Liniowy bywa korzystny przy wyższych dochodach, ale tracisz kwotę wolną.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/pensja-brutto-netto"><b>Kalkulator pensji brutto na netto</b><small>Ile zostaje „na rękę” z pensji brutto (umowa o pracę, 2026)</small></a>
+      <a href="/pensja-netto-brutto"><b>Kalkulator pensji netto na brutto</b><small>Jakie brutto musisz negocjować, by dostać wymagane netto</small></a>
+      <a href="/kalkulator-kredytu-hipotecznego"><b>Kalkulator kredytu hipotecznego</b><small>Rata, całkowity koszt odsetek i harmonogram spłaty</small></a>
+      <a href="/kalkulator-kredytu-gotowkowego"><b>Kalkulator kredytu gotówkowego</b><small>Rata, całkowity koszt i przybliżone RRSO kredytu gotówkowego</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"income","label":"Roczny przychód","type":"number","def":120000,"unit":"zł"},{"id":"costs","label":"Koszty uzyskania przychodu w roku","type":"number","def":3000,"unit":"zł"},{"id":"zus","label":"Zapłacone składki społeczne w roku","type":"number","def":16452,"unit":"zł","hint":"Odliczane od podstawy."}],"compute":"(v) => {\n      const base = Math.max(0, Math.round(v.income - v.costs - v.zus));\n      const scale = Math.round(pitScale(base));\n      const linear = Math.round(base * 0.19);\n      return {\n        rows: [\n          { l: 'Podstawa opodatkowania', v: pln(base) },\n          { l: 'Podatek według skali (12% / 32%)', v: pln(scale), big: true },\n          { l: 'Efektywna stawka (skala)', v: pct(base > 0 ? scale / base * 100 : 0) },\n          { l: 'Podatek liniowy 19% (dla porównania)', v: pln(linear) }\n        ],\n        note: 'Porównanie jest uproszczone. Przy podatku liniowym i przy skali inaczej liczy się składka zdrowotna i kwota zmniejszająca podatek. Rozliczenie roczne sprawdź w programie do PIT lub u doradcy.'\n      };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

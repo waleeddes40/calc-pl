@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Przelicznik jednostek – długość, masa, objętość, temperatura</title>
+<meta name="description" content="Przelicznik jednostek: długość, masa, objętość i temperatura. Kilometry na mile, kg na funty, litry na galony, °C na °F.">
+<meta property="og:title" content="Przelicznik jednostek – długość, masa, objętość, temperatura">
+<meta property="og:description" content="Przelicznik jednostek: długość, masa, objętość i temperatura. Kilometry na mile, kg na funty, litry na galony, °C na °F.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy galon w Wielkiej Brytanii jest taki sam jak w USA?","acceptedAnswer":{"@type":"Answer","text":"Nie. Kalkulator używa galonu amerykańskiego (3,785 litra). Galon brytyjski ma około 4,546 litra."}},{"@type":"Question","name":"Jak szybko przeliczyć °C na °F?","acceptedAnswer":{"@type":"Answer","text":"Pomnóż przez 1,8 i dodaj 32."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Matematyka","item":"/matematyka"},{"@type":"ListItem","position":3,"name":"Przelicznik jednostek"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/matematyka">Matematyka</a><span>›</span><span class="cur">Przelicznik jednostek</span></nav>
+  <h1 class="ph">Przelicznik jednostek</h1>
+  <p class="lead pl">Przelicz kilometry na mile, kilogramy na funty, stopnie C na F i inne.</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik jest orientacyjny i służy wyłącznie celom informacyjnym.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Przelicznik jednostek zamienia najczęściej używane miary: długości, masy, objętości i temperatury. Przydaje się przy przepisach, podróżach i zakupach zagranicą.</p>
+    <h2>Jak liczymy</h2>
+    <p>Każdą jednostkę przeliczamy na jednostkę bazową (metr, kilogram, litr), a potem na docelową. Temperatura wymaga osobnych wzorów: °F = °C × 9/5 + 32, a K = °C + 273,15.</p>
+    <p>Przeliczamy według oficjalnych współczynników, np. 1 mila to 1609,344 m, a 1 funt to 0,45359237 kg.</p>
+    <h2>Przykład</h2>
+    <p>10 km to około 6,21 mili. 20 °C to 68 °F.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Czy galon w Wielkiej Brytanii jest taki sam jak w USA?</summary><p>Nie. Kalkulator używa galonu amerykańskiego (3,785 litra). Galon brytyjski ma około 4,546 litra.</p></details>
+      <details><summary>Jak szybko przeliczyć °C na °F?</summary><p>Pomnóż przez 1,8 i dodaj 32.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/kalkulator-vat"><b>Kalkulator VAT</b><small>Przelicz kwotę netto na brutto i odwrotnie (23%, 8%, 5%, 0%)</small></a>
+      <a href="/kalkulator-procentowy"><b>Kalkulator procentowy</b><small>Procent z liczby, zmiana procentowa, podwyżka i obniżka</small></a>
+      <a href="/kalkulator-rabatu"><b>Kalkulator rabatu</b><small>Cena po rabacie i kwota oszczędności</small></a>
+      <a href="/kalkulator-napiwku"><b>Kalkulator napiwku</b><small>Napiwek i kwota na osobę przy podziale rachunku</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"cat","label":"Wielkość","type":"select","def":"len","options":[["len","Długość"],["mass","Masa"],["vol","Objętość"],["temp","Temperatura"]]},{"id":"val","label":"Wartość","type":"number","def":10},{"id":"from","label":"Z jednostki","type":"select","def":"km","optionsBy":{"id":"cat","pick":{"len":3,"mass":1,"vol":1,"temp":0},"map":{"len":[["mm","milimetr"],["cm","centymetr"],["m","metr"],["km","kilometr"],["in","cal"],["ft","stopa"],["yd","jard"],["mi","mila"]],"mass":[["g","gram"],["kg","kilogram"],["t","tona"],["oz","uncja"],["lb","funt"]],"vol":[["ml","mililitr"],["l","litr"],["m3","metr sześcienny"],["gal","galon (USA)"],["floz","uncja płynu (USA)"]],"temp":[["C","stopnie Celsjusza"],["F","stopnie Fahrenheita"],["K","kelwiny"]]}}},{"id":"to","label":"Na jednostkę","type":"select","def":"mi","optionsBy":{"id":"cat","pick":{"len":7,"mass":4,"vol":3,"temp":1},"map":{"len":[["mm","milimetr"],["cm","centymetr"],["m","metr"],["km","kilometr"],["in","cal"],["ft","stopa"],["yd","jard"],["mi","mila"]],"mass":[["g","gram"],["kg","kilogram"],["t","tona"],["oz","uncja"],["lb","funt"]],"vol":[["ml","mililitr"],["l","litr"],["m3","metr sześcienny"],["gal","galon (USA)"],["floz","uncja płynu (USA)"]],"temp":[["C","stopnie Celsjusza"],["F","stopnie Fahrenheita"],["K","kelwiny"]]}}}],"compute":"(v) => {\n      const T = {\n        len: { mm: 0.001, cm: 0.01, m: 1, km: 1000, in: 0.0254, ft: 0.3048, yd: 0.9144, mi: 1609.344 },\n        mass: { g: 0.001, kg: 1, t: 1000, oz: 0.028349523125, lb: 0.45359237 },\n        vol: { ml: 0.001, l: 1, m3: 1000, gal: 3.785411784, floz: 0.0295735295625 }\n      };\n      let res;\n      if (v.cat === 'temp') {\n        let c = v.from === 'C' ? v.val : v.from === 'F' ? (v.val - 32) * 5 / 9 : v.val - 273.15;\n        res = v.to === 'C' ? c : v.to === 'F' ? c * 9 / 5 + 32 : c + 273.15;\n      } else {\n        const t = T[v.cat];\n        if (!t[v.from] || !t[v.to]) return { error: 'Wybierz jednostki.' };\n        res = v.val * t[v.from] / t[v.to];\n      }\n      return { rows: [{ l: num(v.val, 4) + ' ' + v.from + ' =', v: num(res, 4) + ' ' + v.to, big: true }] };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

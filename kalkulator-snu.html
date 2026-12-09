@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Kalkulator snu – o której iść spać, by się wyspać</title>
+<meta name="description" content="Sprawdź, o której pójść spać, żeby obudzić się o wybranej godzinie po pełnych cyklach snu.">
+<meta property="og:title" content="Kalkulator snu – o której iść spać, by się wyspać">
+<meta property="og:description" content="Sprawdź, o której pójść spać, żeby obudzić się o wybranej godzinie po pełnych cyklach snu.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ile snu potrzebuje dorosły?","acceptedAnswer":{"@type":"Answer","text":"Najczęściej 7–9 godzin. Przewlekły brak snu lub problemy ze snem warto omówić z lekarzem."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Zdrowie","item":"/zdrowie"},{"@type":"ListItem","position":3,"name":"Kalkulator snu"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/zdrowie">Zdrowie</a><span>›</span><span class="cur">Kalkulator snu</span></nav>
+  <h1 class="ph">Kalkulator snu</h1>
+  <p class="lead pl">Godziny zasypiania dopasowane do cykli snu.</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik ma charakter orientacyjny i nie stanowi diagnozy ani porady medycznej. W razie wątpliwości skonsultuj się z lekarzem lub dietetykiem.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Sen składa się z cykli trwających około 90 minut. Budzenie się na końcu cyklu zwykle jest łatwiejsze niż w środku głębokiego snu. Kalkulator podpowiada, o której godzinie się położyć, by wstać o wybranej porze.</p>
+    <h2>Jak liczymy</h2>
+    <p>Od godziny pobudki odejmujemy wielokrotność 90 minut (4, 5 lub 6 cykli) oraz 15 minut potrzebnych na zaśnięcie.</p>
+    <h2>Przykład</h2>
+    <p>Aby wstać o 7:00 po pięciu cyklach snu (7,5 godziny), połóż się około 23:15.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Ile snu potrzebuje dorosły?</summary><p>Najczęściej 7–9 godzin. Przewlekły brak snu lub problemy ze snem warto omówić z lekarzem.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/kalkulator-bmi"><b>Kalkulator BMI</b><small>Wskaźnik masy ciała i zakres prawidłowej wagi</small></a>
+      <a href="/kalkulator-kalorii"><b>Kalkulator zapotrzebowania kalorycznego</b><small>Podstawowa przemiana materii i dzienne zapotrzebowanie energetyczne</small></a>
+      <a href="/kalkulator-makroskladnikow"><b>Kalkulator makroskładników</b><small>Podział kalorii na białko, węglowodany i tłuszcze (gramy)</small></a>
+      <a href="/kalkulator-terminu-porodu"><b>Kalkulator terminu porodu</b><small>Przewidywany termin porodu i tydzień ciąży</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"wake","label":"Chcę wstać o","type":"time","def":"07:00"}],"compute":"(v) => {\n      const [h, m] = String(v.wake).split(':').map(Number);\n      if (isNaN(h) || isNaN(m)) return { error: 'Wybierz godzinę.' };\n      const wake = h * 60 + m;\n      const f = (min) => { const x = ((min % 1440) + 1440) % 1440; return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };\n      const rows = [6, 5, 4].map((c, i) => ({ l: c + ' cykli snu (' + num(c * 1.5, 1) + ' h)', v: f(wake - c * 90 - 15), big: c === 5 }));\n      return { rows, note: 'Zakładamy cykl snu około 90 minut i 15 minut na zaśnięcie. Dorośli zwykle potrzebują 7–9 godzin snu. U każdego czas jest nieco inny.' };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

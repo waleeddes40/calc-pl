@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Kalkulator VAT – netto na brutto i brutto na netto</title>
+<meta name="description" content="Kalkulator VAT online: przelicz netto na brutto i brutto na netto dla stawek 23%, 8%, 5% i 0%. Kwota podatku od razu.">
+<meta property="og:title" content="Kalkulator VAT – netto na brutto i brutto na netto">
+<meta property="og:description" content="Kalkulator VAT online: przelicz netto na brutto i brutto na netto dla stawek 23%, 8%, 5% i 0%. Kwota podatku od razu.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Jakie są stawki VAT w Polsce?","acceptedAnswer":{"@type":"Answer","text":"Podstawowa to 23%, obniżone to 8% i 5%, a niektóre towary i usługi mają 0%. Konkretna stawka zależy od rodzaju towaru lub usługi."}},{"@type":"Question","name":"Czym różni się netto od brutto?","acceptedAnswer":{"@type":"Answer","text":"Netto to cena bez podatku, brutto to cena z podatkiem VAT."}},{"@type":"Question","name":"Czy mogę policzyć VAT z kilku pozycji?","acceptedAnswer":{"@type":"Answer","text":"Tak, przelicz każdą pozycję osobno lub wpisz sumę, jeśli wszystkie mają tę samą stawkę."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Matematyka","item":"/matematyka"},{"@type":"ListItem","position":3,"name":"Kalkulator VAT"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/matematyka">Matematyka</a><span>›</span><span class="cur">Kalkulator VAT</span></nav>
+  <h1 class="ph">Kalkulator VAT</h1>
+  <p class="lead pl">Przelicz kwotę netto na brutto i odwrotnie (23%, 8%, 5%, 0%).</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik jest orientacyjny i służy wyłącznie celom informacyjnym.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Kalkulator VAT szybko przelicza ceny netto na brutto i odwrotnie. Wybierz stawkę podatku, wpisz kwotę i zobacz, ile wynosi sam podatek.</p>
+    <h2>Jak liczymy</h2>
+    <p>Z netto na brutto: brutto = netto × (1 + stawka). Przykładowo dla 23%: brutto = netto × 1,23.</p>
+    <p>Z brutto na netto: netto = brutto ÷ (1 + stawka). Kwotę VAT otrzymasz, odejmując netto od brutto. Nie wolno odejmować po prostu 23% od ceny brutto, bo podatek liczony jest od kwoty netto.</p>
+    <h2>Przykład</h2>
+    <p>Cena netto 1 000 zł przy VAT 23% to 1 230 zł brutto, a podatek wynosi 230 zł. Dla ceny brutto 1 230 zł netto wynosi 1 000 zł.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Jakie są stawki VAT w Polsce?</summary><p>Podstawowa to 23%, obniżone to 8% i 5%, a niektóre towary i usługi mają 0%. Konkretna stawka zależy od rodzaju towaru lub usługi.</p></details>
+      <details><summary>Czym różni się netto od brutto?</summary><p>Netto to cena bez podatku, brutto to cena z podatkiem VAT.</p></details>
+      <details><summary>Czy mogę policzyć VAT z kilku pozycji?</summary><p>Tak, przelicz każdą pozycję osobno lub wpisz sumę, jeśli wszystkie mają tę samą stawkę.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/kalkulator-procentowy"><b>Kalkulator procentowy</b><small>Procent z liczby, zmiana procentowa, podwyżka i obniżka</small></a>
+      <a href="/kalkulator-rabatu"><b>Kalkulator rabatu</b><small>Cena po rabacie i kwota oszczędności</small></a>
+      <a href="/kalkulator-napiwku"><b>Kalkulator napiwku</b><small>Napiwek i kwota na osobę przy podziale rachunku</small></a>
+      <a href="/przelicznik-jednostek"><b>Przelicznik jednostek</b><small>Przelicz kilometry na mile, kilogramy na funty, stopnie C na F i inne</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"amount","label":"Kwota","type":"number","def":1000,"unit":"zł"},{"id":"mode","label":"Co wpisałeś?","type":"select","def":"net","options":[["net","Kwotę netto"],["gross","Kwotę brutto"]]},{"id":"rate","label":"Stawka VAT","type":"select","num":true,"def":23,"options":[[23,"23% (podstawowa)"],[8,"8%"],[5,"5%"],[0,"0%"]]}],"compute":"(v) => {\n      const k = 1 + v.rate / 100;\n      const net = v.mode === 'net' ? v.amount : v.amount / k;\n      const gross = v.mode === 'net' ? v.amount * k : v.amount;\n      return { rows: [\n        { l: 'Kwota brutto', v: pln(gross), big: true },\n        { l: 'Kwota netto', v: pln(net) },\n        { l: 'Kwota VAT (' + v.rate + '%)', v: pln(gross - net) }\n      ] };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

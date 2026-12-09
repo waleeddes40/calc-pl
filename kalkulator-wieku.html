@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Kalkulator wieku – ile mam lat, miesięcy i dni</title>
+<meta name="description" content="Oblicz dokładny wiek w latach, miesiącach i dniach oraz liczbę dni do najbliższych urodzin.">
+<meta property="og:title" content="Kalkulator wieku – ile mam lat, miesięcy i dni">
+<meta property="og:description" content="Oblicz dokładny wiek w latach, miesiącach i dniach oraz liczbę dni do najbliższych urodzin.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy uwzględniacie lata przestępne?","acceptedAnswer":{"@type":"Answer","text":"Tak, liczba dni jest liczona dokładnie na podstawie kalendarza."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Data i czas","item":"/data-i-czas"},{"@type":"ListItem","position":3,"name":"Kalkulator wieku"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/data-i-czas">Data i czas</a><span>›</span><span class="cur">Kalkulator wieku</span></nav>
+  <h1 class="ph">Kalkulator wieku</h1>
+  <p class="lead pl">Dokładny wiek w latach, miesiącach i dniach.</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik jest orientacyjny. Przy sprawach prawnych sprawdź obowiązujące przepisy.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Wpisz datę urodzenia, a kalkulator wyliczy dokładny wiek w latach, miesiącach i dniach, liczbę przeżytych dni oraz czas do najbliższych urodzin.</p>
+    <h2>Jak liczymy</h2>
+    <p>Odejmujemy datę urodzenia od wybranej daty, uwzględniając różną długość miesięcy i lata przestępne. Domyślnie liczymy na dzisiejszy dzień, ale możesz wybrać dowolną datę.</p>
+    <h2>Przykład</h2>
+    <p>Osoba urodzona 15 czerwca 1995 roku na dzień 9 grudnia 2026 ma 31 lat, 5 miesięcy i 24 dni.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Czy uwzględniacie lata przestępne?</summary><p>Tak, liczba dni jest liczona dokładnie na podstawie kalendarza.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/dni-miedzy-datami"><b>Ile dni dzieli dwie daty</b><small>Liczba dni, tygodni i miesięcy między dwiema datami</small></a>
+      <a href="/kalkulator-dni-roboczych"><b>Kalkulator dni roboczych</b><small>Liczba dni roboczych między datami z pominięciem świąt</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"birth","label":"Data urodzenia","type":"date","def":"1995-06-15"},{"id":"on","label":"Na dzień","type":"date","def":"today"}],"compute":"(v) => {\n      const b = parseDate(v.birth), t = parseDate(v.on);\n      if (!b || !t || t \u003c b) return { error: 'Wybierz poprawne daty (data urodzenia nie może być późniejsza).' };\n      let y = t.getFullYear() - b.getFullYear(), m = t.getMonth() - b.getMonth(), d = t.getDate() - b.getDate();\n      if (d \u003c 0) { m--; d += new Date(t.getFullYear(), t.getMonth(), 0).getDate(); }\n      if (m \u003c 0) { y--; m += 12; }\n      let next = new Date(t.getFullYear(), b.getMonth(), b.getDate());\n      if (next \u003c t) next = new Date(t.getFullYear() + 1, b.getMonth(), b.getDate());\n      return { rows: [\n        { l: 'Wiek', v: y + ' lat, ' + m + ' mies., ' + d + ' dni', big: true },\n        { l: 'Przeżyte dni', v: num(daysBetween(b, t), 0) },\n        { l: 'Przeżyte tygodnie', v: num(Math.floor(daysBetween(b, t) / 7), 0) },\n        { l: 'Do następnych urodzin', v: daysBetween(t, next) + ' dni' }\n      ] };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>

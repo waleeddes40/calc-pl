@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEMO: wersja testowa, gdy podłączysz domenę, zbuduj stronę z DEMO=0 -->
+<meta name="robots" content="noindex">
+<title>Kalkulator terminu porodu – obliczanie według reguły Naegelego</title>
+<meta name="description" content="Oblicz przewidywany termin porodu na podstawie daty ostatniej miesiączki. Zobacz też, w którym tygodniu ciąży jesteś.">
+<meta property="og:title" content="Kalkulator terminu porodu – obliczanie według reguły Naegelego">
+<meta property="og:description" content="Oblicz przewidywany termin porodu na podstawie daty ostatniej miesiączki. Zobacz też, w którym tygodniu ciąży jesteś.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy termin jest dokładny?","acceptedAnswer":{"@type":"Answer","text":"Nie. Większość dzieci rodzi się między 37. a 42. tygodniem, więc to tylko orientacyjna data."}},{"@type":"Question","name":"Co jeśli mam nieregularne cykle?","acceptedAnswer":{"@type":"Answer","text":"Wtedy lepiej oprzeć się na wynikach USG i konsultacji z lekarzem."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"/"},{"@type":"ListItem","position":2,"name":"Zdrowie","item":"/zdrowie"},{"@type":"ListItem","position":3,"name":"Kalkulator terminu porodu"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kalkulo<i></i></a>
+    <nav>
+      <ul>
+        <li><a href="/finanse">Finanse</a></li>
+        <li><a href="/zdrowie">Zdrowie</a></li>
+        <li><a href="/matematyka">Matematyka</a></li>
+        <li><a href="/data-i-czas">Data i czas</a></li>
+        <li><a href="/zwierzeta">Zwierzęta</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Menu">Menu</button>
+  </div>
+</header>
+<main>
+
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span>›</span><a href="/zdrowie">Zdrowie</a><span>›</span><span class="cur">Kalkulator terminu porodu</span></nav>
+  <h1 class="ph">Kalkulator terminu porodu</h1>
+  <p class="lead pl">Przewidywany termin porodu i tydzień ciąży.</p>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false" aria-label="Kalkulator"></form>
+    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+  </div>
+  <p class="disc">Wynik ma charakter orientacyjny i nie stanowi diagnozy ani porady medycznej. W razie wątpliwości skonsultuj się z lekarzem lub dietetykiem.</p>
+
+  <div class="adwrap"><div class="ad">Reklama</div></div>
+
+  <article class="prose">
+    <h2>O kalkulatorze</h2>
+    <p>Kalkulator terminu porodu oblicza przewidywaną datę narodzin dziecka na podstawie pierwszego dnia ostatniej miesiączki i długości cyklu.</p>
+    <h2>Jak liczymy</h2>
+    <p>Stosujemy regułę Naegelego: do daty pierwszego dnia ostatniej miesiączki dodajemy 280 dni (40 tygodni), korygując wynik o różnicę między Twoją długością cyklu a typowymi 28 dniami.</p>
+    <h2>Przykład</h2>
+    <p>Jeśli ostatnia miesiączka zaczęła się 1 marca, a cykl trwa 28 dni, termin porodu wypada około 6 grudnia.</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details><summary>Czy termin jest dokładny?</summary><p>Nie. Większość dzieci rodzi się między 37. a 42. tygodniem, więc to tylko orientacyjna data.</p></details>
+      <details><summary>Co jeśli mam nieregularne cykle?</summary><p>Wtedy lepiej oprzeć się na wynikach USG i konsultacji z lekarzem.</p></details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>Podobne kalkulatory</h2>
+    <div class="rel-grid">
+      <a href="/kalkulator-bmi"><b>Kalkulator BMI</b><small>Wskaźnik masy ciała i zakres prawidłowej wagi</small></a>
+      <a href="/kalkulator-kalorii"><b>Kalkulator zapotrzebowania kalorycznego</b><small>Podstawowa przemiana materii i dzienne zapotrzebowanie energetyczne</small></a>
+      <a href="/kalkulator-makroskladnikow"><b>Kalkulator makroskładników</b><small>Podział kalorii na białko, węglowodany i tłuszcze (gramy)</small></a>
+      <a href="/kalkulator-snu"><b>Kalkulator snu</b><small>Godziny zasypiania dopasowane do cykli snu</small></a>
+    </div>
+  </section>
+</div>
+<script src="/lib.js"></script>
+<script>window.__CALC={"inputs":[{"id":"lmp","label":"Pierwszy dzień ostatniej miesiączki","type":"date","def":"today"},{"id":"cycle","label":"Długość cyklu","type":"number","def":28,"unit":"dni","hint":"Zwykle od 21 do 35 dni."}],"compute":"(v) => {\n      const d = parseDate(v.lmp);\n      if (!d) return { error: 'Wybierz datę.' };\n      const due = addDays(d, 280 + (v.cycle - 28));\n      const today = parseDate(isoToday());\n      const days = daysBetween(d, today);\n      const rows = [{ l: 'Przewidywany termin porodu', v: dateStr(due), big: true }];\n      if (days >= 0 && days \u003c= 300) rows.push({ l: 'Dziś jesteś w', v: Math.floor(days / 7) + '. tygodniu i ' + (days % 7) + ' dniu' });\n      rows.push({ l: 'Koniec I trymestru (13. tydzień)', v: dateStr(addDays(d, 91)) }, { l: 'Koniec II trymestru (27. tydzień)', v: dateStr(addDays(d, 189)) });\n      return { rows, note: 'To tylko przybliżony termin. Tylko niewielki odsetek porodów odbywa się dokładnie w wyznaczonym dniu. Ostateczny termin ustala lekarz, zwykle na podstawie USG.' };\n    }","needsRates":false};</script>
+<script src="/runtime.js"></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="/" style="color:var(--ink)">Kalkulo<i></i></a><p style="margin-top:12px;max-width:300px">Darmowe kalkulatory do codziennych pytań o pieniądze, zdrowie i liczby.</p></div>
+      <div><h5>Kategorie</h5><ul><li><a href="/finanse">Finanse</a></li><li><a href="/zdrowie">Zdrowie</a></li><li><a href="/matematyka">Matematyka</a></li><li><a href="/data-i-czas">Data i czas</a></li><li><a href="/zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><h5>Popularne</h5><ul><li><a href="/pensja-brutto-netto">Pensja brutto netto</a></li><li><a href="/kalkulator-kredytu-hipotecznego">Kredyt hipoteczny</a></li><li><a href="/kalkulator-vat">Kalkulator VAT</a></li><li><a href="/kalkulator-emerytury">Kalkulator emerytury</a></li></ul></div>
+      <div><h5>Informacje</h5><ul><li><a href="/o-nas">O nas</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href="/polityka-prywatnosci">Polityka prywatności</a></li><li><a href="/polityka-cookies">Polityka cookies</a></li><li><a href="/regulamin">Regulamin</a></li></ul></div>
+    </div>
+    <div class="fine">© 2026 Kalkulo. Treści mają charakter wyłącznie informacyjny i nie stanowią porady finansowej, prawnej ani medycznej.</div>
+  </div>
+</footer>
+
+<!-- Baner cookies (TYMCZASOWY – przed reklamami zamień na CMP certyfikowany przez Google) -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookie">
+  <h4>Używamy plików cookie</h4>
+  <p>Korzystamy z plików cookie do statystyk i reklam. Możesz je zaakceptować, odrzucić lub dowiedzieć się więcej w <a href="/polityka-cookies">polityce cookies</a>.</p>
+  <div class="row"><button id="c-no">Odrzuć</button><button id="c-set">Ustawienia</button><button class="p" id="c-ok">Akceptuj</button></div>
+</div>
+<script src="/search-index.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>
